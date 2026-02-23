@@ -35,7 +35,7 @@ const HomePage = () => (
 const App = () => {
   return (
     <CartProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/Food-website"> {/* ← yahan basename add karo */}
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
