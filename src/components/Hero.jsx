@@ -30,15 +30,16 @@ const Hero = () => {
       <div className="container min-h-[600px] flex justify-center relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 place-items-center justify-between">
           <div className="relative text-5xl mt-14 text-center md:text-left md:mt-0">
-            <motion.h1
-              variants={SlideUp(0.5)}
-              initial="hidden"
-              whileInView="show"
-              className="relative text-5xl lg:text-7xl xl:text-8xl font-bold uppercase text-outline text-transparent"
-            >
-              Yummy
-              <img src={Leaf} alt="" className="absolute w-[50px] top-0 right-0" />
-            </motion.h1>
+           <motion.h1
+  variants={SlideUp(0.5)}
+  initial="hidden"
+  whileInView="show"
+  className="relative text-5xl lg:text-7xl xl:text-8xl font-bold uppercase text-outline text-transparent"
+  style={{ WebkitTextStroke: '3px rgb(0,0,0)' }}
+>
+  Yummy
+  <img src={Leaf} alt="" className="absolute w-[50px] top-0 right-0" />
+</motion.h1>
             <motion.h1
               variants={SlideUp(1)}
               initial="hidden"

@@ -5,12 +5,15 @@ import { IoCartOutline, IoMenuOutline, IoCloseOutline } from 'react-icons/io5';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 
+import { IoPersonOutline } from 'react-icons/io5';
+
 const NavMenu = [
   { id: 1, title: 'Home', path: '/', delay: 0.1 },
   { id: 2, title: 'About', path: '/about', delay: 0.2 },
   { id: 3, title: 'Menu', path: '/menu', delay: 0.3 },
-  { id: 4, title: 'Delivery', path: '/delivery', delay: 0.4 },
-  { id: 5, title: 'Contact', path: '/contact', delay: 0.5 },
+  { id: 4, title: 'Chefs', path: '/chefs', delay: 0.4 },
+  { id: 5, title: 'Delivery', path: '/delivery', delay: 0.5 },
+  { id: 6, title: 'Contact', path: '/contact', delay: 0.6 },
 ];
 
 const SlideDown = (delay) => ({
@@ -59,7 +62,17 @@ const Navbar = () => {
           <button className="md:hidden text-dark" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <IoCloseOutline size={28} /> : <IoMenuOutline size={28} />}
           </button>
+          <Link to="/login">
+  <motion.button
+    whileHover={{ scale: 1.1 }}
+    whileTap={{ scale: 0.9 }}
+    className="w-10 h-10 bg-darkGreen text-white rounded-full flex items-center justify-center hover:bg-dark transition-colors duration-200"
+  >
+    <IoPersonOutline size={20} />
+  </motion.button>
+</Link>
         </div>
+        
       </div>
 
       <AnimatePresence>

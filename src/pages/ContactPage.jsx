@@ -56,19 +56,25 @@ const ContactPage = () => {
           className="w-[1200px] h-[1200px] rounded-3xl bg-lightYellow absolute top-[-40%] left-[60%] z-0"
         />
         <div className="container relative z-10 text-center">
-          <motion.h1
-            variants={SlideUp(0.4)}
-            initial="hidden"
-            animate="show"
-            className="text-5xl md:text-7xl font-league font-bold uppercase"
-          >
-            Get In <span className="text-outline text-transparent">Touch</span>
-          </motion.h1>
-          <motion.p variants={SlideUp(0.7)} initial="hidden" animate="show" className="mt-4 text-dark/70 max-w-lg mx-auto">
-            Have a question, feedback or reservation? We would love to hear from you!
-          </motion.p>
-        </div>
-      </section>
+  {/* Watermark text */}
+  <p className="text-dark/10 font-league uppercase text-7xl md:text-9xl select-none pointer-events-none leading-none hidden md:block">
+    CONTACT US
+  </p>
+
+  <motion.h1
+    variants={SlideUp(0.4)}
+    initial="hidden"
+    animate="show"
+    className="text-5xl md:text-7xl font-league font-bold uppercase md:-mt-14 relative z-10"
+  >
+    Get In <span className="text-outline text-transparent">Touch</span>
+  </motion.h1>
+
+  <motion.p variants={SlideUp(0.7)} initial="hidden" animate="show" className="mt-4 text-dark/70 max-w-lg mx-auto">
+    Have a question, feedback or reservation? We would love to hear from you!
+  </motion.p>
+</div>    
+  </section>
 
       {/* Contact Grid */}
       <section className="container py-12">

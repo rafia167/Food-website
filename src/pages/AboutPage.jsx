@@ -7,7 +7,11 @@ import chef2 from '../assets/food/chef2.jpg';
 import chef3 from '../assets/food/chef3.jpg';
 import Leaf from '../assets/food/leaf.png';
 import { SlideUp } from '../components/Hero';
+import BookTable from '../components/BookTable';
+import { Link } from 'react-router-dom';
+import { containerVariant } from '../components/FoodCard';
 import { FaLeaf, FaTruck, FaStar, FaClock } from 'react-icons/fa';
+import GalleryPreview from '../components/GalleryPreview';
 
 const stats = [
   { icon: <FaStar />, value: '4.9', label: 'Rating' },
@@ -34,25 +38,32 @@ const AboutPage = () => {
           animate={{ opacity: 1, rotate: 40, x: 0, y: 0 }}
           className="w-[1200px] h-[1200px] rounded-3xl bg-lightYellow absolute top-[-40%] left-[60%] z-0"
         />
-        <div className="container relative z-10 text-center">
-          <motion.img src={Leaf} alt="" className="w-12 mx-auto mb-4" variants={SlideUp(0.2)} initial="hidden" animate="show" />
-          <motion.h1
-            variants={SlideUp(0.4)}
-            initial="hidden"
-            animate="show"
-            className="text-5xl md:text-8xl font-league font-bold uppercase"
-          >
-            About <span className="text-outline text-transparent">Us</span>
-          </motion.h1>
-          <motion.p
-            variants={SlideUp(0.7)}
-            initial="hidden"
-            animate="show"
-            className="mt-6 max-w-2xl mx-auto text-dark/70 text-lg"
-          >
-            We are a passionate team of food lovers dedicated to bringing authentic flavors to your doorstep. Every dish we prepare tells a story of tradition, love, and quality.
-          </motion.p>
-        </div>
+       <div className="container relative z-10 text-center">
+  <motion.img src={Leaf} alt="" className="w-12 mx-auto mb-4" variants={SlideUp(0.2)} initial="hidden" animate="show" />
+  
+  {/* Watermark text */}
+  <p className="text-dark/10 font-league uppercase text-7xl md:text-9xl select-none pointer-events-none leading-none hidden md:block">
+    ABOUT US
+  </p>
+
+  <motion.h1
+    variants={SlideUp(0.4)}
+    initial="hidden"
+    animate="show"
+    className="text-5xl md:text-8xl font-league font-bold uppercase md:-mt-14 relative z-10"
+  >
+    About <span className="text-outline text-transparent">Us</span>
+  </motion.h1>
+
+  <motion.p
+    variants={SlideUp(0.7)}
+    initial="hidden"
+    animate="show"
+    className="mt-6 max-w-2xl mx-auto text-dark/70 text-lg"
+  >
+    We are a passionate team of food lovers dedicated to bringing authentic flavors to your doorstep. Every dish we prepare tells a story of tradition, love, and quality.
+  </motion.p>
+</div>
       </section>
 
       {/* Stats */}
@@ -118,37 +129,66 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="container py-16">
-        <motion.h2
-          variants={SlideUp(0)}
-          initial="hidden"
-          whileInView="show"
-          className="text-4xl font-league font-bold uppercase text-center mb-12"
+     {/* Team */}
+<section className="container py-16">
+  <motion.h2
+    variants={SlideUp(0)}
+    initial="hidden"
+    whileInView="show"
+    viewport={{ once: true }}
+    className="text-4xl font-league font-bold uppercase text-center mb-12"
+  >
+    Meet Our <span className="text-darkGreen">Chefs</span>
+  </motion.h2>
+  <motion.div
+    variants={containerVariant}
+    initial="hidden"
+    whileInView="show"
+    viewport={{ once: true, amount: 0.1 }}
+    className="grid grid-cols-1 sm:grid-cols-3 gap-8"
+  >
+    {team.map((member, i) => (
+      <Link to={`/chefs/${i + 1}`} key={i}>
+        <motion.div
+          variants={{ hidden: { y: 40, opacity: 0, scale: 0.97 }, show: { y: 0, opacity: 1, scale: 1, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } } }}
+          whileHover={{ y: -6, boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
+          className="group bg-white/60 shadow-xl rounded-2xl p-6 text-center cursor-pointer"
         >
-          Meet Our <span className="text-darkGreen">Chefs</span>
-        </motion.h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-          {team.map((member, i) => (
-            <motion.div
-              key={i}
-              variants={SlideUp(i * 0.2)}
-              initial="hidden"
-              whileInView="show"
-              className="group bg-white/60 shadow-xl rounded-2xl p-6 text-center hover:scale-105 transition-all duration-300"
-            >
-              <img
-                src={member.img}
-                alt={member.name}
-                className="w-32 h-32 rounded-full object-cover mx-auto img-shadow group-hover:rotate-6 transition-transform duration-500"
-              />
-              <h3 className="text-xl font-league font-bold mt-4">{member.name}</h3>
-              <p className="text-darkGreen text-sm mt-1">{member.role}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+          <img
+            src={member.img}
+            alt={member.name}
+            className="w-32 h-32 rounded-full object-cover mx-auto img-shadow group-hover:scale-110 transition-transform duration-500"
+          />
+          <h3 className="text-xl font-league font-bold mt-4">{member.name}</h3>
+          <p className="text-darkGreen text-sm mt-1">{member.role}</p>
+          <p className="text-dark/40 text-xs mt-2">View Profile →</p>
+        </motion.div>
+      </Link>
+    ))}
+  </motion.div>
 
+  {/* View All Chefs Button */}
+  <motion.div
+    variants={SlideUp(0.5)}
+    initial="hidden"
+    whileInView="show"
+    viewport={{ once: true }}
+    className="text-center mt-12"
+  >
+    <Link to="/chefs">
+      <motion.button
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        className="btn-primary px-12 text-base"
+      >
+        View All Chefs
+      </motion.button>
+    </Link>
+  </motion.div>
+</section>
+       <GalleryPreview />
+      <BookTable />
+         
       <Footer />
     </div>
   );

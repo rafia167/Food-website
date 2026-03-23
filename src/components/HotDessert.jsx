@@ -8,27 +8,38 @@ import FoodCard from './FoodCard';
 
 const HotDessertData = [
   {
-    id: 1,
+    id: 's1',
     name: "Yellow Goddess Smoothie",
     img: Food,
     price: "$5.99",
-    delay: 0.1, 
+    delay: 0.1,
+    description: 'A vibrant, refreshing blend of mango, pineapple, and banana, enriched with turmeric and honey. This golden smoothie is packed with antioxidants, vitamins, and natural energy — the perfect healthy start to your day.',
+    ingredients: ['Mango', 'Pineapple', 'Banana', 'Turmeric', 'Honey', 'Coconut Milk'],
+    calories: '320 kcal', prepTime: '10 min', servings: '1',
+    category: 'sweet',
   },
-   {
-    id: 2,
+  {
+    id: 's7',
     name: "Mango Panecake",
     img: Mangopanecake,
-    price: "$5.00",
-    delay: 0.4, 
+    price: "$4.99",
+    delay: 0.4,
+    description: 'Light and fluffy pancakes bursting with fresh mango flavor, drizzled with mango coulis and topped with whipped cream. A tropical delight that brings sunshine to every bite.',
+    ingredients: ['Fresh Mango', 'Flour', 'Eggs', 'Milk', 'Mango Coulis', 'Whipped Cream'],
+    calories: '350 kcal', prepTime: '20 min', servings: '3',
+    category: 'sweet',
   },
-   {
-    id: 3,
+  {
+    id: 's2',
     name: "Creamy Avocado",
     img: creamyAvocado,
-    price: "$5.99",
-    delay: 0.8, 
+    price: "$4.50",
+    delay: 0.8,
+    description: 'A silky smooth avocado dish topped with fresh cream, herbs, and a drizzle of olive oil. Served chilled, this dish is rich in healthy fats and has a luxuriously creamy texture that melts in your mouth.',
+    ingredients: ['Avocado', 'Fresh Cream', 'Olive Oil', 'Herbs', 'Lemon Zest', 'Sea Salt'],
+    calories: '280 kcal', prepTime: '15 min', servings: '2',
+    category: 'sweet',
   },
-
 ];
 
 const HotDessert = () => {
